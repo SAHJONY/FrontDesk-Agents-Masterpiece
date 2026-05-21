@@ -1,0 +1,6 @@
+http://localhost:80 {
+    reverse_proxy localhost:3000
+    # Uncomment and set your domain/TLS when ready
+    # tls you@example.com
+}
+

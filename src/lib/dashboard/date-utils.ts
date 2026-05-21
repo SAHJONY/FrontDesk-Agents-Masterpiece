@@ -45,7 +45,9 @@ export function lastNDayKeys(n: number): string[] {
  * getDay() uses 0 = Sunday which is awkward for most business charts.
  */
 export function mondayIndex(d: Date): number {
-  const jsDow = d.getDay() // 0..6 with Sunday=0
+  // Adjust for timezone offset so ISO strings are treated as local dates.
+  const corrected = new Date(d.getTime() + d.getTimezoneOffset() * 60 * 1000)
+  const jsDow = corrected.getDay() // 0..6 with Sunday=0
   return (jsDow + 6) % 7
 }
 
